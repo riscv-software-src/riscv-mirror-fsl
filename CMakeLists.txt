@@ -2,7 +2,19 @@ cmake_minimum_required(VERSION 3.10)
 
 add_compile_options(-Wall -Werror)
 find_package(FLEX 2.6 REQUIRED)
-find_package(BISON 3.8 REQUIRED)
+
+execute_process(
+  COMMAND brew --prefix bison
+  RESULT_VARIABLE BREW_BISON
+  OUTPUT_VARIABLE BREW_BISON_PREFIX
+  OUTPUT_STRIP_TRAILING_WHITESPACE
+)
+if (BREW_BISON EQUAL 0 AND EXISTS "${BREW_BISON_PREFIX}")
+  message(STATUS "Found Bison keg installed by Homebrew at ${BREW_BISON_PREFIX}")
+  set(BISON_EXECUTABLE "${BREW_BISON_PREFIX}/bin/bison")
+else()
+  find_package(BISON 3.8 REQUIRED)
+endif()
 
 project(fsl)
 

@@ -40,3 +40,7 @@ set_target_properties(fsl_interp PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
 )
 target_link_libraries(fsl_interp PRIVATE fslinterp)
+
+target_compile_options(fsl_interp PRIVATE
+  $<$<CXX_COMPILER_ID:Clang>:-Wno-error=unneeded-internal-declaration>
+)
